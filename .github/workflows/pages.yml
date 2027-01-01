@@ -19,11 +19,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: engine-test/phaser/package-lock.json
+      - name: Build Phaser version
+        working-directory: engine-test/phaser
+        run: |
+          npm ci
+          npm run build
       - name: Assemble site
         # Every link in the site must be relative: it is served from /spelling-game/.
         run: |
           mkdir -p _site
           cp engine-test/index.html _site/
+          cp -r engine-test/phaser/dist _site/phaser
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
