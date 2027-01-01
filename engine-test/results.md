@@ -16,7 +16,7 @@ See `spec.md` for how to run each check.
 | Check | How to test | Goal | Phaser | Godot |
 | --- | --- | --- | --- | --- |
 | First load | Private window, home wifi, time from opening the link to seeing Start | 5 seconds or less | | |
-| Download size | Browser developer tools on the laptop | Smaller is better | | |
+| Download size | Browser developer tools on the laptop | Smaller is better | 915 KB transferred (JS 407, font 336, images 135, audio 35) | |
 | Dragging | Drag 20 tiles on each device | No lag, no stuck or lost tiles | | |
 | Tapping | Place 20 tiles by tap or click | Every tap works | | |
 | Sound delay | Press the speaker button 20 times | No noticeable delay, no missed or cut-off sounds | | |
